@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbit-community/moongrep/internal/taint/cfg"
 
 import {
@@ -46,13 +46,13 @@ pub(all) struct Block {
 pub(all) struct BlockId(Int32)
 pub fn BlockId::compare(Self, Self) -> Int32
 pub fn BlockId::equal(Self, Self) -> Bool
+pub fn BlockId::ge(Self, Self) -> Bool
+pub fn BlockId::gt(Self, Self) -> Bool
 pub fn BlockId::hash(Self) -> Int32
 pub fn BlockId::hash_combine(Self, Hasher) -> Unit
+pub fn BlockId::le(Self, Self) -> Bool
+pub fn BlockId::lt(Self, Self) -> Bool
 pub fn BlockId::not_equal(Self, Self) -> Bool
-pub fn BlockId::op_ge(Self, Self) -> Bool
-pub fn BlockId::op_gt(Self, Self) -> Bool
-pub fn BlockId::op_le(Self, Self) -> Bool
-pub fn BlockId::op_lt(Self, Self) -> Bool
 pub fn BlockId::to_repr(Self) -> @debug.Repr
 
 pub(all) struct CallSite {
@@ -114,13 +114,13 @@ pub fn PreparedFunction::new(Graph) -> Self raise InvalidGraph
 pub(all) struct ScopeId(Int32)
 pub fn ScopeId::compare(Self, Self) -> Int32
 pub fn ScopeId::equal(Self, Self) -> Bool
+pub fn ScopeId::ge(Self, Self) -> Bool
+pub fn ScopeId::gt(Self, Self) -> Bool
 pub fn ScopeId::hash(Self) -> Int32
 pub fn ScopeId::hash_combine(Self, Hasher) -> Unit
+pub fn ScopeId::le(Self, Self) -> Bool
+pub fn ScopeId::lt(Self, Self) -> Bool
 pub fn ScopeId::not_equal(Self, Self) -> Bool
-pub fn ScopeId::op_ge(Self, Self) -> Bool
-pub fn ScopeId::op_gt(Self, Self) -> Bool
-pub fn ScopeId::op_le(Self, Self) -> Bool
-pub fn ScopeId::op_lt(Self, Self) -> Bool
 pub fn ScopeId::to_repr(Self) -> @debug.Repr
 
 pub(all) enum Terminator {
@@ -137,13 +137,13 @@ pub fn Terminator::edges(Self) -> Array[Edge]
 pub(all) struct ValueId(Int32)
 pub fn ValueId::compare(Self, Self) -> Int32
 pub fn ValueId::equal(Self, Self) -> Bool
+pub fn ValueId::ge(Self, Self) -> Bool
+pub fn ValueId::gt(Self, Self) -> Bool
 pub fn ValueId::hash(Self) -> Int32
 pub fn ValueId::hash_combine(Self, Hasher) -> Unit
+pub fn ValueId::le(Self, Self) -> Bool
+pub fn ValueId::lt(Self, Self) -> Bool
 pub fn ValueId::not_equal(Self, Self) -> Bool
-pub fn ValueId::op_ge(Self, Self) -> Bool
-pub fn ValueId::op_gt(Self, Self) -> Bool
-pub fn ValueId::op_le(Self, Self) -> Bool
-pub fn ValueId::op_lt(Self, Self) -> Bool
 pub fn ValueId::to_repr(Self) -> @debug.Repr
 
 // Type aliases

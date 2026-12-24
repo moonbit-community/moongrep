@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbit-community/moongrep/internal/matching"
 
 import {
@@ -137,9 +137,7 @@ pub(all) struct TargetRef {
   region : Int32
 }
 
-pub struct ValueInterner {
-  // private fields
-}
+type ValueInterner
 pub fn ValueInterner::intern(Self, @model.BoundValue) -> Int32
 pub fn ValueInterner::new() -> Self
 

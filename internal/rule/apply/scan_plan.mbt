@@ -15,11 +15,11 @@ priv struct PlannedTaintRule {
 }
 
 ///|
-pub struct ScanPlan {
-  priv structural_entries : Array[CstStructuralRuleEntry]
-  priv taint_entries : Array[PlannedTaintRule]
-  priv groups : Array[PlannedStructuralGroup]
-  priv capture_names : Array[String]
+struct ScanPlan {
+  structural_entries : Array[CstStructuralRuleEntry]
+  taint_entries : Array[PlannedTaintRule]
+  groups : Array[PlannedStructuralGroup]
+  capture_names : Array[String]
 }
 
 ///|

@@ -222,7 +222,7 @@ pub extend ValueId with Eq::{equal, not_equal}
 pub extend ValueId with Debug::{to_repr}
 
 ///|
-pub extend ValueId with Compare::{compare, op_lt, op_le, op_gt, op_ge}
+pub extend ValueId with Compare::{compare, lt, le, gt, ge}
 
 ///|
 pub extend ValueId with Hash::{hash, hash_combine}
@@ -234,7 +234,7 @@ pub extend BlockId with Eq::{equal, not_equal}
 pub extend BlockId with Debug::{to_repr}
 
 ///|
-pub extend BlockId with Compare::{compare, op_lt, op_le, op_gt, op_ge}
+pub extend BlockId with Compare::{compare, lt, le, gt, ge}
 
 ///|
 pub extend BlockId with Hash::{hash, hash_combine}
@@ -246,7 +246,7 @@ pub extend ScopeId with Eq::{equal, not_equal}
 pub extend ScopeId with Debug::{to_repr}
 
 ///|
-pub extend ScopeId with Compare::{compare, op_lt, op_le, op_gt, op_ge}
+pub extend ScopeId with Compare::{compare, lt, le, gt, ge}
 
 ///|
 pub extend ScopeId with Hash::{hash, hash_combine}

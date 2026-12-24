@@ -57,20 +57,20 @@ priv struct LexicalScope {
 
 ///|
 /// Owned by one scan, including its lexical-resolution and traversal caches.
-pub struct SourceIndex {
-  priv mut scoped : Bool
-  priv nodes : Array[IndexedNode]
-  priv node_buckets : Map[(Int32, Int32), Array[NodeId]]
-  priv sequences : Array[SourceSequence]
-  priv scopes : Array[LexicalScope]
-  priv scope_ids : Map[(ScopeId, BindingId), ScopeId]
-  priv resolutions : Map[(ScopeId, String), BindingId?]
-  priv regions : Array[RegionKey]
-  priv region_ids : Map[RegionKey, RegionId]
-  priv steps : Array[SourceStep]
-  priv step_ids : Map[SourceStep, CursorId]
-  priv child_cursors : Map[RegionId, CursorId]
-  priv root_cursors : Map[NodeId, CursorId]
+struct SourceIndex {
+  mut scoped : Bool
+  nodes : Array[IndexedNode]
+  node_buckets : Map[(Int32, Int32), Array[NodeId]]
+  sequences : Array[SourceSequence]
+  scopes : Array[LexicalScope]
+  scope_ids : Map[(ScopeId, BindingId), ScopeId]
+  resolutions : Map[(ScopeId, String), BindingId?]
+  regions : Array[RegionKey]
+  region_ids : Map[RegionKey, RegionId]
+  steps : Array[SourceStep]
+  step_ids : Map[SourceStep, CursorId]
+  child_cursors : Map[RegionId, CursorId]
+  root_cursors : Map[NodeId, CursorId]
 }
 
 ///|

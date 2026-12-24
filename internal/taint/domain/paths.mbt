@@ -54,7 +54,7 @@ pub extend BindingId with Eq::{equal, not_equal}
 pub extend BindingId with Debug::{to_repr}
 
 ///|
-pub extend BindingId with Compare::{compare, op_lt, op_le, op_gt, op_ge}
+pub extend BindingId with Compare::{compare, lt, le, gt, ge}
 
 ///|
 pub extend BindingId with Hash::{hash, hash_combine}

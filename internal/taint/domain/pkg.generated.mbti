@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbit-community/moongrep/internal/taint/domain"
 
 import {
@@ -15,13 +15,13 @@ import {
 pub(all) struct BindingId(Int32)
 pub fn BindingId::compare(Self, Self) -> Int32
 pub fn BindingId::equal(Self, Self) -> Bool
+pub fn BindingId::ge(Self, Self) -> Bool
+pub fn BindingId::gt(Self, Self) -> Bool
 pub fn BindingId::hash(Self) -> Int32
 pub fn BindingId::hash_combine(Self, Hasher) -> Unit
+pub fn BindingId::le(Self, Self) -> Bool
+pub fn BindingId::lt(Self, Self) -> Bool
 pub fn BindingId::not_equal(Self, Self) -> Bool
-pub fn BindingId::op_ge(Self, Self) -> Bool
-pub fn BindingId::op_gt(Self, Self) -> Bool
-pub fn BindingId::op_le(Self, Self) -> Bool
-pub fn BindingId::op_lt(Self, Self) -> Bool
 pub fn BindingId::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
@@ -83,9 +83,7 @@ pub fn TaintOrigin::not_equal(Self, Self) -> Bool
 pub fn TaintOrigin::to_repr(Self) -> @debug.Repr
 
 #derive(@debug.Debug)
-pub struct TaintValue {
-  // private fields
-}
+type TaintValue
 pub fn TaintValue::clean() -> Self
 pub fn TaintValue::collapse(Self) -> Self
 pub fn TaintValue::equal(Self, Self) -> Bool
