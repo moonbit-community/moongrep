@@ -64,7 +64,7 @@ async fn run_cli(argv : Array[String]) -> Unit {
 }
 
 ///|
-async fn main {
+fn main {
   let argv = @cli.runtime_cli_args(@env.args())
   let output_json = @cli.output_json_requested(argv)
   run_cli(argv) catch {
