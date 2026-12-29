@@ -1,0 +1,57 @@
+----
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/path",
+}
+----
+
+///|
+async fn find_e2e_dir() -> @path.Path {
+  for dir = @path.Path(".").resolve() {
+    let candidate = dir / "e2etests"
+    if @fs.exists(candidate.to_string()) &&
+      @fs.kind(candidate.to_string()) is Directory {
+      return candidate
+    }
+    let parent = dir.dirname()
+    if parent == dir {
+      fail("could not find e2etests directory from current working directory")
+    }
+    continue parent
+  }
+}
+
+///|
+/// Prepare filesystem fixtures for the e2e tests.
+fn main {
+  let e2e_dir = find_e2e_dir()
+  for name in [".git", ".mooncakes", ".xx", "_build", "node_modules", "target"] {
+    let directory = e2e_dir / "testdata" / "skip-dirs" / name
+    @fs.mkdir(directory.to_string(), recursive=true, allow_existing=true)
+    @fs.write_text(
+      (directory / "ignored.mbt").to_string(),
+      "fn sample { target() }\n",
+    )
+  }
+  if @path.sep == '\\' {
+    let windows_fixtures : Array[(String, String, String)] = [
+      ("fs-walk-scan.tmp", "hit.mbt", "///|\nfn sample {\n  target()\n}\n"),
+      (
+        "fs-walk-rules.tmp", "example.yaml", "id: example\ndescription: Windows junction rule.\npatterns:\n  - shape: target()\n",
+      ),
+    ]
+    for fixture in windows_fixtures {
+      let (name, filename, content) = fixture
+      let directory = e2e_dir / "windows" / name
+      @fs.remove((directory / "again").to_string(), allow_missing=true)
+      @fs.remove(directory.to_string(), recursive=true, allow_missing=true)
+      @fs.mkdir(directory.to_string(), recursive=true, allow_existing=true)
+      @fs.write_text((directory / filename).to_string(), content)
+      @fs.symlink(
+        (directory / "again").to_string(),
+        target=directory.to_string(),
+      )
+    }
+  }
+}

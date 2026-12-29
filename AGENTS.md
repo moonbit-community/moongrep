@@ -39,7 +39,7 @@ This is a [MoonBit](https://docs.moonbitlang.com) project.
 - Run the e2e tests from the project root (Bash):
 
   ```sh
-  node scripts/setup-e2e.mjs
+  moon run --target wasm scripts/setup-e2e.mbtx
   export NO_COLOR=1 E2E_TEMP="$(mktemp -d)"
   moonx moonbit-community/mooncram@0.0.7 check e2etests/common e2etests/unix
   moonx moonbit-community/mooncram@0.0.7 test e2etests/common e2etests/unix

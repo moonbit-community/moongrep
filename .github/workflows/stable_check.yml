@@ -52,7 +52,7 @@ jobs:
         run: moon test query_tests --target all
 
       - name: setup e2e fixtures
-        run: node scripts/setup-e2e.mjs
+        run: moon run --target wasm scripts/setup-e2e.mbtx
 
       - name: check e2e syntax
         run: moonx moonbit-community/mooncram@0.0.7 check e2etests
