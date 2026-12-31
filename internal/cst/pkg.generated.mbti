@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbit-community/moongrep/internal/cst"
 
 import {
@@ -110,9 +110,7 @@ pub(all) enum NodeVisitAction {
   NodeVisitReturn
 }
 
-pub struct SourceIndex {
-  // private fields
-}
+type SourceIndex
 pub fn SourceIndex::candidate(Self, Int32) -> ExprMatchCandidate
 pub fn SourceIndex::children(Self, Int32) -> Int32
 pub fn SourceIndex::continuation(Self, Int32, Int32) -> Int32

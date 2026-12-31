@@ -5,9 +5,9 @@
 /// All storage reads, projections, destructuring, and subpath transfers operate
 /// on this domain.
 #derive(Debug)
-pub struct TaintValue {
-  priv defaults : Array[TaintOrigin]
-  priv children : Array[(PathSegment, TaintValue)]
+struct TaintValue {
+  defaults : Array[TaintOrigin]
+  children : Array[(PathSegment, TaintValue)]
 }
 
 ///|

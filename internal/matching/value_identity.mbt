@@ -39,9 +39,9 @@ priv enum BoundIdentity {
 
 ///|
 /// Intern the matcher's location-insensitive equality, retaining value variants.
-pub struct ValueInterner {
-  priv nodes : Map[SemanticValue, Int32]
-  priv values : Map[BoundIdentity, Int32]
+struct ValueInterner {
+  nodes : Map[SemanticValue, Int32]
+  values : Map[BoundIdentity, Int32]
 }
 
 ///|
